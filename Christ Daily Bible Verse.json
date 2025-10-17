@@ -1,0 +1,140 @@
+{
+  "name": "Christ Daily Bible Verse",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        0
+      ],
+      "id": "34ccbfd7-b311-402f-acd0-0040970ae0a2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://www.tamil-bible.com/",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "5e717a6f-4520-49a2-8f3d-13c72715fdeb",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "sourceData": "binary",
+        "dataPropertyName": "=data",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "=Title",
+              "cssSelector": "=td font"
+            },
+            {
+              "key": "verse",
+              "cssSelector": "td font center"
+            }
+          ]
+        },
+        "options": {
+          "cleanUpText": true
+        }
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        0
+      ],
+      "id": "b5592767-6e22-43f2-9467-cbd3814c1704",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "fromEmail": "umasundaram88@gmail.com",
+        "toEmail": "rajar2526@gmail.com",
+        "subject": "={{ $json.Title }}",
+        "emailFormat": "text",
+        "text": "={{ $json.verse }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "24948c93-991c-4a37-911a-b7093c1ffc80",
+      "name": "Send email",
+      "webhookId": "02436ba7-da98-408f-b681-26940719dfcb",
+      "credentials": {
+        "smtp": {
+          "id": "c7rKZNjInQjxwXk4",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c6d6e1d6-4b21-4186-bd88-98e201fc86f4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c82d12633eb729219de3224ccade966d36e3d6ccc738fe471eef4f4526a50c65"
+  },
+  "id": "rU4rbFDl7MkZQJh7",
+  "tags": []
+}
